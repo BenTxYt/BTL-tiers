@@ -881,7 +881,451 @@ renderTopThree();
 renderPlayers();
 
 </script>
+```html
+<script type="module">
 
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+// =====================================
+// BTL – SUPABASE VERBINDUNG
+// =====================================
+
+const SUPABASE_URL = 'HIER_DEINE_PROJECT_URL';
+const SUPABASE_KEY = 'HIER_DEIN_PUBLISHABLE_KEY';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// =====================================
+// EINSTELLUNGEN
+// =====================================
+
+const tierValues = {
+    "HT1": 10,
+    "LT1": 9,
+    "HT2": 8,
+    "LT2": 7,
+    "HT3": 6,
+    "LT3": 5,
+    "HT4": 4,
+    "LT4": 3,
+    "HT5": 2,
+    "LT5": 1
+};
+
+const modes = [
+    "Spear Mace",
+    "UHC",
+    "Sword",
+    "Axe",
+    "Crystal"
+];
+
+let players = [];
+let currentMode = null;
+
+// =====================================
+// HILFSFUNKTIONEN
+// =====================================
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function getAverage(player) {
+    const values = Object.values(player.tiers)
+        .filter(tier => tierValues[tier] !== undefined)
+        .map(tier => tierValues[tier]);
+
+    if (values.length === 0) return 0;
+
+    return values.reduce((a, b) => a + b, 0) / values.length;
+}
+
+function getTierFromValue(value) {
+    if (!value) return "N/A";
+
+    return Object.entries(tierValues)
+        .reduce((best, current) =>
+            Math.abs(current[1] - value) <
+            Math.abs(best[1] - value)
+                ? current
+                : best
+        )[0];
+}
+
+function getAverageTier(player) {
+    return getTierFromValue(getAverage(player));
+}
+
+function getHead(name) {
+    return "https://mc-heads.net/avatar/" +
+        encodeURIComponent(name) + "/64";
+}
+
+function sortPlayers(list) {
+    return [...list].sort(
+        (a, b) => getAverage(b) - getAverage(a)
+    );
+}
+
+function sortModePlayers(list, mode) {
+    return [...list].sort((a, b) =>
+        (tierValues[b.tiers[mode]] || 0) -
+        (tierValues[a.tiers[mode]] || 0)
+    );
+}
+
+// =====================================
+// DATEN AUS SUPABASE LADEN
+// =====================================
+
+async function loadPlayers() {
+
+    const playerResult = await supabase
+        .from("players")
+        .select("id, minecraft_name");
+
+    if (playerResult.error) {
+        console.error("Fehler beim Laden der Spieler:",
+            playerResult.error);
+
+        showDatabaseError();
+        return;
+    }
+
+    const tierResult = await supabase
+        .from("Tiers")
+        .select("player_id, gamemode, tier");
+
+    if (tierResult.error) {
+        console.error("Fehler beim Laden der Tiers:",
+            tierResult.error);
+
+        showDatabaseError();
+        return;
+    }
+
+    players = playerResult.data.map(player => {
+
+        const playerTiers = {};
+
+        modes.forEach(mode => {
+            playerTiers[mode] = "N/A";
+        });
+
+        const results = tierResult.data.filter(
+            result => result.player_id === player.id
+        );
+
+        results.forEach(result => {
+            if (
+                modes.includes(result.gamemode) &&
+                tierValues[result.tier] !== undefined
+            ) {
+                playerTiers[result.gamemode] = result.tier;
+            }
+        });
+
+        return {
+            id: player.id,
+            name: player.minecraft_name,
+            tiers: playerTiers
+        };
+
+    });
+
+    renderTopThree();
+    renderPlayers();
+}
+
+function showDatabaseError() {
+    document.getElementById("topThree").innerHTML =
+        '<div class="empty">Datenbank konnte nicht geladen werden.</div>';
+
+    document.getElementById("playerList").innerHTML =
+        '<div class="empty">Bitte später erneut versuchen.</div>';
+}
+
+// =====================================
+// TOP 3
+// =====================================
+
+function createPlayerCard(player, index) {
+
+    const classes = ["first", "second", "third"];
+    const medals = ["🥇", "🥈", "🥉"];
+
+    return `
+        <div class="top-card ${classes[index]}"
+             onclick="openProfile(${player.id})">
+
+            <div class="medal">${medals[index]}</div>
+
+            <img class="player-head"
+                 src="${getHead(player.name)}"
+                 alt="Minecraft Kopf">
+
+            <div>
+                <div class="player-name">
+                    ${escapeHTML(player.name)}
+                </div>
+
+                <div class="player-rank">
+                    ${getAverageTier(player)}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderTopThree() {
+
+    const top = sortPlayers(players).slice(0, 3);
+
+    document.getElementById("topThree").innerHTML =
+        top.map((player, index) =>
+            createPlayerCard(player, index)
+        ).join("") ||
+        '<div class="empty">Noch keine Spieler vorhanden.</div>';
+}
+
+// =====================================
+// SPIELERLISTE
+// =====================================
+
+function renderPlayers(list = players) {
+
+    const sorted = sortPlayers(list).slice(0, 50);
+
+    const container = document.getElementById("playerList");
+
+    if (sorted.length === 0) {
+        container.innerHTML =
+            '<div class="empty">Keine Spieler gefunden.</div>';
+        return;
+    }
+
+    container.innerHTML = sorted.map((player, index) => `
+        <div class="player-row"
+             onclick="openProfile(${player.id})">
+
+            <div class="player-number">#${index + 1}</div>
+
+            <img class="player-head"
+                 src="${getHead(player.name)}">
+
+            <div class="player-details">
+                <div class="player-name">
+                    ${escapeHTML(player.name)}
+                </div>
+            </div>
+
+            <div class="average">
+                ${getAverageTier(player)}
+            </div>
+
+        </div>
+    `).join("");
+}
+
+function searchPlayers() {
+
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = players.filter(player =>
+        player.name.toLowerCase().includes(search)
+    );
+
+    renderPlayers(filtered);
+}
+
+// =====================================
+// SPIELERPROFILE
+// =====================================
+
+function openProfile(id) {
+
+    const player = players.find(p => p.id === id);
+
+    if (!player) return;
+
+    document.getElementById("profile").style.display = "block";
+
+    document.getElementById("profileName").textContent =
+        player.name;
+
+    document.getElementById("profileHead").src =
+        getHead(player.name);
+
+    document.getElementById("profileAverage").textContent =
+        "Average Tier: " + getAverageTier(player);
+
+    document.getElementById("profileTiers").innerHTML =
+        modes.map(mode => `
+            <div class="profile-tier">
+                <h3>${mode}</h3>
+                <div class="tier">
+                    ${player.tiers[mode]}
+                </div>
+            </div>
+        `).join("");
+
+    document.getElementById("profile").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeProfile() {
+
+    document.getElementById("profile").style.display = "none";
+
+    document.getElementById("player").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// =====================================
+// MODUS-RANKINGS
+// =====================================
+
+function openMode(mode) {
+
+    currentMode = mode;
+
+    document.getElementById("modeRanking").style.display =
+        "block";
+
+    document.getElementById("modeTitle").textContent =
+        mode.toUpperCase() + " RANKINGS";
+
+    document.getElementById("modeSearch").value = "";
+
+    renderModeRanking(players);
+
+    document.getElementById("modeRanking").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function renderModeRanking(list) {
+
+    const sorted = sortModePlayers(list, currentMode);
+
+    const top = sorted
+        .filter(player =>
+            tierValues[player.tiers[currentMode]] !== undefined
+        )
+        .slice(0, 3);
+
+    document.getElementById("modeTopThree").innerHTML =
+        top.map((player, index) => `
+            <div class="top-card ${
+                ["first", "second", "third"][index]
+            }" onclick="openProfile(${player.id})">
+
+                <div class="medal">
+                    ${["🥇", "🥈", "🥉"][index]}
+                </div>
+
+                <img class="player-head"
+                     src="${getHead(player.name)}">
+
+                <div>
+                    <div class="player-name">
+                        ${escapeHTML(player.name)}
+                    </div>
+
+                    <div class="player-rank">
+                        ${player.tiers[currentMode]}
+                    </div>
+                </div>
+            </div>
+        `).join("") ||
+        '<div class="empty">Noch keine Ergebnisse.</div>';
+
+    const rankedPlayers = sorted.filter(player =>
+        tierValues[player.tiers[currentMode]] !== undefined
+    ).slice(0, 50);
+
+    document.getElementById("modePlayerList").innerHTML =
+        rankedPlayers.map((player, index) => `
+            <div class="player-row"
+                 onclick="openProfile(${player.id})">
+
+                <div class="player-number">#${index + 1}</div>
+
+                <img class="player-head"
+                     src="${getHead(player.name)}">
+
+                <div class="player-details">
+                    <div class="player-name">
+                        ${escapeHTML(player.name)}
+                    </div>
+                </div>
+
+                <div class="average">
+                    ${player.tiers[currentMode]}
+                </div>
+
+            </div>
+        `).join("") ||
+        '<div class="empty">Keine Ergebnisse gefunden.</div>';
+}
+
+function searchModePlayers() {
+
+    const search = document
+        .getElementById("modeSearch")
+        .value.toLowerCase();
+
+    const filtered = players.filter(player =>
+        player.name.toLowerCase().includes(search)
+    );
+
+    renderModeRanking(filtered);
+}
+
+function closeMode() {
+
+    document.getElementById("modeRanking").style.display =
+        "none";
+
+    document.getElementById("modi").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// =====================================
+// FUNKTIONEN FÜR HTML-KLICKS
+// =====================================
+
+Object.assign(window, {
+    openProfile,
+    closeProfile,
+    openMode,
+    closeMode,
+    searchPlayers,
+    searchModePlayers
+});
+
+// =====================================
+// START
+// =====================================
+
+loadPlayers();
+
+</script>
+```
 </body>
 </html>
 </html>

@@ -632,9 +632,12 @@ function getAverageTier(player) {
     return getTierFromValue(getAverage(player));
 }
 
-function getHead(name) {
-    return "https://mc-heads.net/avatar/" +
-        encodeURIComponent(name) + "/64";
+function getHead(player) {
+    if (player.minecraft_uuid) {
+        return "https://mc-heads.net/avatar/" +
+            encodeURIComponent(player.minecraft_uuid) + "/64";
+    }
+}
 }
 
 function sortPlayers(list) {

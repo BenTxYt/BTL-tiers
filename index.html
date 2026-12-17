@@ -1,0 +1,204 @@
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTL | Bedrock Tier League</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 75px;
+    background: #101010;
+    border-bottom: 2px solid #c00020;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c00020;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #c00020;
+}
+
+.hero {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(120deg, #080808, #19070b, #080808);
+    border-bottom: 1px solid #292929;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.hero h1 span {
+    color: #c00020;
+}
+
+.hero p {
+    color: #999;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+.button {
+    margin-top: 30px;
+    background: #c00020;
+    color: white;
+    padding: 14px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: #ed002b;
+    transform: translateY(-2px);
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.section-title {
+    font-size: 25px;
+    border-left: 4px solid #c00020;
+    padding-left: 15px;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #151515;
+    border: 1px solid #292929;
+    padding: 25px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    border-color: #c00020;
+    transform: translateY(-3px);
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #888;
+    font-size: 14px;
+}
+
+.tier {
+    color: #ed243f;
+    font-weight: bold;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    header {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">BTL<span>.</span></div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#tier">TIER</a>
+        <a href="#player">PLAYER</a>
+        <a href="#modi">MODI</a>
+        <a href="#discord">DC</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>BEDROCK <span>TIER</span> LEAGUE</h1>
+    <p>GERMAN & AUSTRIAN BEDROCK COMPETITIVE RANKINGS</p>
+    <a href="#tier" class="button">VIEW RANKINGS</a>
+</section>
+
+<main class="container">
+
+    <section id="tier">
+        <h2 class="section-title">TOP PLAYERS</h2>
+
+        <div class="cards">
+            <div class="card

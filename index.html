@@ -43,7 +43,7 @@ header {
 
 nav {
     display: flex;
-    gap: 30px;
+    gap: 25px;
     flex-wrap: wrap;
 }
 
@@ -84,13 +84,20 @@ nav a:hover {
 }
 
 .button {
-    margin-top: 30px;
+    display: inline-block;
+    margin-top: 25px;
     background: #c00020;
     color: white;
     padding: 14px 30px;
     text-decoration: none;
     font-weight: bold;
     border-radius: 4px;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: #ed002b;
+    transform: translateY(-2px);
 }
 
 .container {
@@ -102,7 +109,7 @@ nav a:hover {
 .content-section {
     padding-top: 35px;
     padding-bottom: 65px;
-    scroll-margin-top: 90px;
+    scroll-margin-top: 100px;
 }
 
 .section-title {
@@ -138,7 +145,7 @@ nav a:hover {
     margin-top: 10px;
 }
 
-/* PLAYER */
+/* PLAYER UND MODI */
 
 .player-search {
     width: 100%;
@@ -172,12 +179,6 @@ nav a:hover {
     align-items: center;
     gap: 15px;
     cursor: pointer;
-    transition: 0.2s;
-}
-
-.top-card:hover {
-    border-color: #c00020;
-    transform: translateY(-3px);
 }
 
 .top-card.first {
@@ -231,10 +232,10 @@ nav a:hover {
     gap: 18px;
     border-radius: 5px;
     cursor: pointer;
-    transition: 0.2s;
 }
 
-.player-row:hover {
+.player-row:hover,
+.top-card:hover {
     border-color: #c00020;
 }
 
@@ -264,6 +265,27 @@ nav a:hover {
     padding: 35px;
     background: #151515;
     border-radius: 5px;
+}
+
+/* MODUS-KARTEN */
+
+.mode-card {
+    background: #151515;
+    border: 1px solid #292929;
+    padding: 35px 20px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mode-card:hover {
+    border-color: #c00020;
+    transform: translateY(-3px);
+}
+
+.mode-card h3 {
+    font-size: 20px;
 }
 
 /* PROFILE */
@@ -321,6 +343,20 @@ nav a:hover {
     font-weight: bold;
 }
 
+.back-button:hover {
+    background: #ed002b;
+}
+
+/* DISCORD */
+
+.discord-box {
+    text-align: center;
+    background: #151515;
+    border: 1px solid #292929;
+    padding: 45px 20px;
+    border-radius: 6px;
+}
+
 footer {
     border-top: 1px solid #292929;
     text-align: center;
@@ -369,6 +405,8 @@ footer {
 
 <main class="container">
 
+<!-- TIER -->
+
 <section class="content-section" id="tier">
     <h2 class="section-title">TIER RANKS</h2>
 
@@ -385,6 +423,8 @@ footer {
         <div class="card"><div class="tier">LT5</div></div>
     </div>
 </section>
+
+<!-- PLAYER -->
 
 <section class="content-section" id="player">
 
@@ -426,24 +466,84 @@ footer {
 
 </section>
 
+<!-- MODI -->
+
 <section class="content-section" id="modi">
+
     <h2 class="section-title">GAME MODES</h2>
 
     <div class="cards">
-        <div class="card"><h3>Spear Mace</h3></div>
-        <div class="card"><h3>UHC</h3></div>
-        <div class="card"><h3>Sword</h3></div>
-        <div class="card"><h3>Axe</h3></div>
-        <div class="card"><h3>Crystal</h3></div>
+
+        <div class="mode-card" onclick="openMode('Spear Mace')">
+            <h3>SPEAR MACE</h3>
+        </div>
+
+        <div class="mode-card" onclick="openMode('UHC')">
+            <h3>UHC</h3>
+        </div>
+
+        <div class="mode-card" onclick="openMode('Sword')">
+            <h3>SWORD</h3>
+        </div>
+
+        <div class="mode-card" onclick="openMode('Axe')">
+            <h3>AXE</h3>
+        </div>
+
+        <div class="mode-card" onclick="openMode('Crystal')">
+            <h3>CRYSTAL</h3>
+        </div>
+
     </div>
+
+    <div id="modeRanking" style="display:none;margin-top:45px;">
+
+        <h2 class="section-title" id="modeTitle"></h2>
+
+        <input
+            type="text"
+            id="modeSearch"
+            class="player-search"
+            placeholder="Spieler suchen..."
+            oninput="searchModePlayers()"
+        >
+
+        <h3 style="margin-bottom:20px;color:#aaa;">TOP 3</h3>
+
+        <div class="top-three" id="modeTopThree"></div>
+
+        <h2 class="section-title">TOP 50</h2>
+
+        <div class="player-list" id="modePlayerList"></div>
+
+        <button class="back-button" onclick="closeMode()">
+            BACK TO MODES
+        </button>
+
+    </div>
+
 </section>
 
+<!-- DISCORD -->
+
 <section class="content-section" id="discord">
+
     <h2 class="section-title">DISCORD</h2>
 
-    <div class="card">
-        <p class="info">BTL Discord – Link folgt.</p>
+    <div class="discord-box">
+        <h2>JOIN THE BTL COMMUNITY</h2>
+        <p class="info">Werde Teil der Bedrock Tier League.</p>
+
+        <a
+            href="https://discord.gg/5c3rut3hc"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="button"
+        >
+            DISCORD BTL
+        </a>
     </div>
+
 </section>
 
 </main>
@@ -454,7 +554,8 @@ footer {
 
 <script>
 
-// DEMODATEN – später werden echte Spieler aus Supabase geladen.
+// BEISPIELDATEN
+// Diese werden später durch echte Supabase-Daten ersetzt.
 
 const players = [
     {
@@ -509,8 +610,6 @@ const players = [
     }
 ];
 
-// HT1 ist der stärkste Rang, LT5 der schwächste.
-
 const tierValues = {
     "HT1": 10,
     "LT1": 9,
@@ -524,6 +623,16 @@ const tierValues = {
     "LT5": 1
 };
 
+const modes = [
+    "Spear Mace",
+    "UHC",
+    "Sword",
+    "Axe",
+    "Crystal"
+];
+
+let currentMode = null;
+
 function getAverage(player) {
     const values = Object.values(player.tiers)
         .filter(tier => tierValues[tier] !== undefined)
@@ -535,14 +644,19 @@ function getAverage(player) {
 }
 
 function getAverageTier(player) {
-    const average = getAverage(player);
+    return getTierFromValue(getAverage(player));
+}
 
-    if (average === 0) return "N/A";
+function getTierFromValue(value) {
+    if (!value) return "N/A";
 
-    const sorted = Object.entries(tierValues)
-        .sort((a, b) => Math.abs(b[1] - average) - Math.abs(a[1] - average));
+    const entries = Object.entries(tierValues);
 
-    return sorted[sorted.length - 1][0];
+    return entries.reduce((best, current) =>
+        Math.abs(current[1] - value) < Math.abs(best[1] - value)
+            ? current
+            : best
+    )[0];
 }
 
 function getHead(name) {
@@ -554,31 +668,44 @@ function sortPlayers(list) {
     return [...list].sort((a, b) => getAverage(b) - getAverage(a));
 }
 
-function renderTopThree() {
-    const top = sortPlayers(players).slice(0, 3);
+function sortModePlayers(list, mode) {
+    return [...list].sort((a, b) =>
+        (tierValues[b.tiers[mode]] || 0) -
+        (tierValues[a.tiers[mode]] || 0)
+    );
+}
 
+function createPlayerCard(player, index) {
     const classes = ["first", "second", "third"];
     const medals = ["🥇", "🥈", "🥉"];
 
-    document.getElementById("topThree").innerHTML =
-        top.map((player, index) => `
-            <div class="top-card ${classes[index]}"
-                 onclick="openProfile('${player.name}')">
+    return `
+        <div class="top-card ${classes[index]}"
+             onclick="openProfile('${player.name}')">
 
-                <div class="medal">${medals[index]}</div>
+            <div class="medal">${medals[index]}</div>
 
-                <img class="player-head"
-                     src="${getHead(player.name)}"
-                     alt="Minecraft Kopf">
+            <img class="player-head"
+                 src="${getHead(player.name)}"
+                 alt="Minecraft Kopf">
 
-                <div>
-                    <div class="player-name">${player.name}</div>
-                    <div class="player-rank">
-                        ${getAverageTier(player)}
-                    </div>
+            <div>
+                <div class="player-name">${player.name}</div>
+                <div class="player-rank">
+                    ${getAverageTier(player)}
                 </div>
             </div>
-        `).join("");
+        </div>
+    `;
+}
+
+function renderTopThree() {
+    const top = sortPlayers(players).slice(0, 3);
+
+    document.getElementById("topThree").innerHTML =
+        top.map((player, index) =>
+            createPlayerCard(player, index)
+        ).join("");
 }
 
 function renderPlayers(list = players) {
@@ -599,8 +726,7 @@ function renderPlayers(list = players) {
             <div class="player-number">#${index + 1}</div>
 
             <img class="player-head"
-                 src="${getHead(player.name)}"
-                 alt="Minecraft Kopf">
+                 src="${getHead(player.name)}">
 
             <div class="player-details">
                 <div class="player-name">${player.name}</div>
@@ -639,10 +765,12 @@ function openProfile(name) {
         "Average Tier: " + getAverageTier(player);
 
     document.getElementById("profileTiers").innerHTML =
-        Object.entries(player.tiers).map(([mode, tier]) => `
+        modes.map(mode => `
             <div class="profile-tier">
                 <h3>${mode}</h3>
-                <div class="tier">${tier}</div>
+                <div class="tier">
+                    ${player.tiers[mode] || "N/A"}
+                </div>
             </div>
         `).join("");
 
@@ -654,7 +782,97 @@ function openProfile(name) {
 
 function closeProfile() {
     document.getElementById("profile").style.display = "none";
+
     document.getElementById("player").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// MODUS-RANKINGS
+
+function openMode(mode) {
+    currentMode = mode;
+
+    document.getElementById("modeRanking").style.display = "block";
+    document.getElementById("modeTitle").textContent =
+        mode.toUpperCase() + " RANKINGS";
+
+    document.getElementById("modeSearch").value = "";
+
+    renderModeRanking(players);
+
+    document.getElementById("modeRanking").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function renderModeRanking(list) {
+    const sorted = sortModePlayers(list, currentMode);
+
+    const top = sorted.slice(0, 3);
+
+    document.getElementById("modeTopThree").innerHTML =
+        top.map((player, index) => `
+            <div class="top-card ${
+                ["first", "second", "third"][index]
+            }" onclick="openProfile('${player.name}')">
+
+                <div class="medal">
+                    ${["🥇", "🥈", "🥉"][index]}
+                </div>
+
+                <img class="player-head"
+                     src="${getHead(player.name)}">
+
+                <div>
+                    <div class="player-name">${player.name}</div>
+                    <div class="player-rank">
+                        ${player.tiers[currentMode] || "N/A"}
+                    </div>
+                </div>
+            </div>
+        `).join("");
+
+    document.getElementById("modePlayerList").innerHTML =
+        sorted.slice(0, 50).map((player, index) => `
+            <div class="player-row"
+                 onclick="openProfile('${player.name}')">
+
+                <div class="player-number">#${index + 1}</div>
+
+                <img class="player-head"
+                     src="${getHead(player.name)}">
+
+                <div class="player-details">
+                    <div class="player-name">${player.name}</div>
+                </div>
+
+                <div class="average">
+                    ${player.tiers[currentMode] || "N/A"}
+                </div>
+
+            </div>
+        `).join("") ||
+        '<div class="empty">Keine Spieler gefunden.</div>';
+}
+
+function searchModePlayers() {
+    const search = document
+        .getElementById("modeSearch")
+        .value.toLowerCase();
+
+    const filtered = players.filter(player =>
+        player.name.toLowerCase().includes(search)
+    );
+
+    renderModeRanking(filtered);
+}
+
+function closeMode() {
+    document.getElementById("modeRanking").style.display = "none";
+
+    document.getElementById("modi").scrollIntoView({
         behavior: "smooth"
     });
 }
@@ -665,4 +883,5 @@ renderPlayers();
 </script>
 
 </body>
+</html>
 </html>

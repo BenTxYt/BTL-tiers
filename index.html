@@ -59,7 +59,7 @@ nav a:hover {
 }
 
 .hero {
-    min-height: 390px;
+    min-height: 350px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -96,10 +96,10 @@ nav a:hover {
 .container {
     max-width: 1150px;
     margin: auto;
-    padding: 55px 25px;
+    padding: 45px 25px;
 }
 
-section.content-section {
+.content-section {
     padding-top: 35px;
     padding-bottom: 65px;
     scroll-margin-top: 90px;
@@ -126,10 +126,6 @@ section.content-section {
     text-align: center;
 }
 
-.card:hover {
-    border-color: #c00020;
-}
-
 .tier {
     font-size: 25px;
     font-weight: 900;
@@ -140,6 +136,189 @@ section.content-section {
     color: #888;
     font-size: 14px;
     margin-top: 10px;
+}
+
+/* PLAYER */
+
+.player-search {
+    width: 100%;
+    padding: 16px;
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 5px;
+    color: white;
+    font-size: 15px;
+    margin-bottom: 30px;
+    outline: none;
+}
+
+.player-search:focus {
+    border-color: #c00020;
+}
+
+.top-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.top-card {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 6px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.top-card:hover {
+    border-color: #c00020;
+    transform: translateY(-3px);
+}
+
+.top-card.first {
+    border-left: 5px solid gold;
+}
+
+.top-card.second {
+    border-left: 5px solid silver;
+}
+
+.top-card.third {
+    border-left: 5px solid #cd7f32;
+}
+
+.medal {
+    font-size: 24px;
+}
+
+.player-head {
+    width: 55px;
+    height: 55px;
+    image-rendering: pixelated;
+    background: #222;
+    border-radius: 4px;
+}
+
+.player-name {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.player-rank {
+    color: #ed243f;
+    font-weight: bold;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-row {
+    background: #151515;
+    border: 1px solid #292929;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.player-row:hover {
+    border-color: #c00020;
+}
+
+.player-number {
+    color: #777;
+    width: 30px;
+    font-weight: bold;
+}
+
+.player-row .player-head {
+    width: 45px;
+    height: 45px;
+}
+
+.player-details {
+    flex: 1;
+}
+
+.average {
+    color: #ed243f;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 35px;
+    background: #151515;
+    border-radius: 5px;
+}
+
+/* PROFILE */
+
+#profile {
+    display: none;
+    background: #151515;
+    border: 1px solid #333;
+    border-top: 3px solid #c00020;
+    padding: 30px;
+    border-radius: 6px;
+    margin-top: 25px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.profile-header .player-head {
+    width: 80px;
+    height: 80px;
+}
+
+.profile-tiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.profile-tier {
+    background: #202020;
+    padding: 20px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.profile-tier h3 {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.back-button {
+    background: #c00020;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    cursor: pointer;
+    margin-top: 25px;
+    border-radius: 4px;
+    font-weight: bold;
 }
 
 footer {
@@ -159,6 +338,10 @@ footer {
     nav {
         justify-content: center;
         gap: 18px;
+    }
+
+    .top-three {
+        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -181,61 +364,305 @@ footer {
 <section class="hero" id="home">
     <h1>BEDROCK <span>TIER</span> LEAGUE</h1>
     <p>GERMAN & AUSTRIAN BEDROCK COMPETITIVE RANKINGS</p>
-    <a href="#tier" class="button">VIEW RANKINGS</a>
+    <a href="#player" class="button">VIEW PLAYERS</a>
 </section>
 
 <main class="container">
 
-    <section class="content-section" id="tier">
-        <h2 class="section-title">TIER RANKS</h2>
+<section class="content-section" id="tier">
+    <h2 class="section-title">TIER RANKS</h2>
 
-        <div class="cards">
-            <div class="card"><div class="tier">HT1</div></div>
-            <div class="card"><div class="tier">LT1</div></div>
-            <div class="card"><div class="tier">HT2</div></div>
-            <div class="card"><div class="tier">LT2</div></div>
-            <div class="card"><div class="tier">HT3</div></div>
-            <div class="card"><div class="tier">LT3</div></div>
-            <div class="card"><div class="tier">HT4</div></div>
-            <div class="card"><div class="tier">LT4</div></div>
-            <div class="card"><div class="tier">HT5</div></div>
-            <div class="card"><div class="tier">LT5</div></div>
+    <div class="cards">
+        <div class="card"><div class="tier">HT1</div></div>
+        <div class="card"><div class="tier">LT1</div></div>
+        <div class="card"><div class="tier">HT2</div></div>
+        <div class="card"><div class="tier">LT2</div></div>
+        <div class="card"><div class="tier">HT3</div></div>
+        <div class="card"><div class="tier">LT3</div></div>
+        <div class="card"><div class="tier">HT4</div></div>
+        <div class="card"><div class="tier">LT4</div></div>
+        <div class="card"><div class="tier">HT5</div></div>
+        <div class="card"><div class="tier">LT5</div></div>
+    </div>
+</section>
+
+<section class="content-section" id="player">
+
+    <h2 class="section-title">TOP PLAYERS</h2>
+
+    <input
+        type="text"
+        id="search"
+        class="player-search"
+        placeholder="Minecraft-Spieler suchen..."
+        oninput="searchPlayers()"
+    >
+
+    <h3 style="margin-bottom:20px;color:#aaa;">TOP 3 PLAYERS</h3>
+
+    <div class="top-three" id="topThree"></div>
+
+    <h2 class="section-title">TOP 50 PLAYERS</h2>
+
+    <div class="player-list" id="playerList"></div>
+
+    <div id="profile">
+        <div class="profile-header">
+            <img class="player-head" id="profileHead">
+            <div>
+                <h2 id="profileName"></h2>
+                <p class="player-rank" id="profileAverage"></p>
+            </div>
         </div>
-    </section>
 
-    <section class="content-section" id="player">
-        <h2 class="section-title">PLAYER DATABASE</h2>
+        <h3>PLAYER TIERS</h3>
 
-        <div class="card">
-            <p class="info">Noch keine Spieler eingetragen.</p>
-        </div>
-    </section>
+        <div class="profile-tiers" id="profileTiers"></div>
 
-    <section class="content-section" id="modi">
-        <h2 class="section-title">GAME MODES</h2>
+        <button class="back-button" onclick="closeProfile()">
+            BACK TO PLAYERS
+        </button>
+    </div>
 
-        <div class="cards">
-            <div class="card"><h3>Spear Mace</h3></div>
-            <div class="card"><h3>UHC</h3></div>
-            <div class="card"><h3>Sword</h3></div>
-            <div class="card"><h3>Axe</h3></div>
-            <div class="card"><h3>Crystal</h3></div>
-        </div>
-    </section>
+</section>
 
-    <section class="content-section" id="discord">
-        <h2 class="section-title">DISCORD</h2>
+<section class="content-section" id="modi">
+    <h2 class="section-title">GAME MODES</h2>
 
-        <div class="card">
-            <p class="info">BTL Discord – Link folgt.</p>
-        </div>
-    </section>
+    <div class="cards">
+        <div class="card"><h3>Spear Mace</h3></div>
+        <div class="card"><h3>UHC</h3></div>
+        <div class="card"><h3>Sword</h3></div>
+        <div class="card"><h3>Axe</h3></div>
+        <div class="card"><h3>Crystal</h3></div>
+    </div>
+</section>
+
+<section class="content-section" id="discord">
+    <h2 class="section-title">DISCORD</h2>
+
+    <div class="card">
+        <p class="info">BTL Discord – Link folgt.</p>
+    </div>
+</section>
 
 </main>
 
 <footer>
     BTL – Competitive Bedrock. Fair Rankings. Zero Cost.
 </footer>
+
+<script>
+
+// DEMODATEN – später werden echte Spieler aus Supabase geladen.
+
+const players = [
+    {
+        name: "DemoPlayer1",
+        tiers: {
+            "Spear Mace": "HT1",
+            "UHC": "LT1",
+            "Sword": "HT2",
+            "Axe": "LT2",
+            "Crystal": "HT2"
+        }
+    },
+    {
+        name: "DemoPlayer2",
+        tiers: {
+            "Spear Mace": "LT1",
+            "UHC": "HT2",
+            "Sword": "HT2",
+            "Axe": "HT3",
+            "Crystal": "LT2"
+        }
+    },
+    {
+        name: "DemoPlayer3",
+        tiers: {
+            "Spear Mace": "HT2",
+            "UHC": "HT2",
+            "Sword": "LT2",
+            "Axe": "HT3",
+            "Crystal": "HT3"
+        }
+    },
+    {
+        name: "DemoPlayer4",
+        tiers: {
+            "Spear Mace": "HT3",
+            "UHC": "LT2",
+            "Sword": "HT3",
+            "Axe": "LT3",
+            "Crystal": "HT3"
+        }
+    },
+    {
+        name: "DemoPlayer5",
+        tiers: {
+            "Spear Mace": "HT4",
+            "UHC": "HT3",
+            "Sword": "LT3",
+            "Axe": "HT4",
+            "Crystal": "LT3"
+        }
+    }
+];
+
+// HT1 ist der stärkste Rang, LT5 der schwächste.
+
+const tierValues = {
+    "HT1": 10,
+    "LT1": 9,
+    "HT2": 8,
+    "LT2": 7,
+    "HT3": 6,
+    "LT3": 5,
+    "HT4": 4,
+    "LT4": 3,
+    "HT5": 2,
+    "LT5": 1
+};
+
+function getAverage(player) {
+    const values = Object.values(player.tiers)
+        .filter(tier => tierValues[tier] !== undefined)
+        .map(tier => tierValues[tier]);
+
+    if (values.length === 0) return 0;
+
+    return values.reduce((a, b) => a + b, 0) / values.length;
+}
+
+function getAverageTier(player) {
+    const average = getAverage(player);
+
+    if (average === 0) return "N/A";
+
+    const sorted = Object.entries(tierValues)
+        .sort((a, b) => Math.abs(b[1] - average) - Math.abs(a[1] - average));
+
+    return sorted[sorted.length - 1][0];
+}
+
+function getHead(name) {
+    return "https://mc-heads.net/avatar/" +
+        encodeURIComponent(name) + "/64";
+}
+
+function sortPlayers(list) {
+    return [...list].sort((a, b) => getAverage(b) - getAverage(a));
+}
+
+function renderTopThree() {
+    const top = sortPlayers(players).slice(0, 3);
+
+    const classes = ["first", "second", "third"];
+    const medals = ["🥇", "🥈", "🥉"];
+
+    document.getElementById("topThree").innerHTML =
+        top.map((player, index) => `
+            <div class="top-card ${classes[index]}"
+                 onclick="openProfile('${player.name}')">
+
+                <div class="medal">${medals[index]}</div>
+
+                <img class="player-head"
+                     src="${getHead(player.name)}"
+                     alt="Minecraft Kopf">
+
+                <div>
+                    <div class="player-name">${player.name}</div>
+                    <div class="player-rank">
+                        ${getAverageTier(player)}
+                    </div>
+                </div>
+            </div>
+        `).join("");
+}
+
+function renderPlayers(list = players) {
+    const sorted = sortPlayers(list).slice(0, 50);
+
+    const container = document.getElementById("playerList");
+
+    if (sorted.length === 0) {
+        container.innerHTML =
+            '<div class="empty">Keine Spieler gefunden.</div>';
+        return;
+    }
+
+    container.innerHTML = sorted.map((player, index) => `
+        <div class="player-row"
+             onclick="openProfile('${player.name}')">
+
+            <div class="player-number">#${index + 1}</div>
+
+            <img class="player-head"
+                 src="${getHead(player.name)}"
+                 alt="Minecraft Kopf">
+
+            <div class="player-details">
+                <div class="player-name">${player.name}</div>
+            </div>
+
+            <div class="average">
+                ${getAverageTier(player)}
+            </div>
+
+        </div>
+    `).join("");
+}
+
+function searchPlayers() {
+    const search = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = players.filter(player =>
+        player.name.toLowerCase().includes(search)
+    );
+
+    renderPlayers(filtered);
+}
+
+function openProfile(name) {
+    const player = players.find(p => p.name === name);
+
+    if (!player) return;
+
+    document.getElementById("profile").style.display = "block";
+    document.getElementById("profileName").textContent = player.name;
+    document.getElementById("profileHead").src = getHead(player.name);
+
+    document.getElementById("profileAverage").textContent =
+        "Average Tier: " + getAverageTier(player);
+
+    document.getElementById("profileTiers").innerHTML =
+        Object.entries(player.tiers).map(([mode, tier]) => `
+            <div class="profile-tier">
+                <h3>${mode}</h3>
+                <div class="tier">${tier}</div>
+            </div>
+        `).join("");
+
+    document.getElementById("profile").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeProfile() {
+    document.getElementById("profile").style.display = "none";
+    document.getElementById("player").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+renderTopThree();
+renderPlayers();
+
+</script>
 
 </body>
 </html>

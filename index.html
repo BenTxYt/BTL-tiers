@@ -637,9 +637,11 @@ function getHead(player) {
         return "https://mc-heads.net/avatar/" +
             encodeURIComponent(player.minecraft_uuid) + "/64";
     }
-}
-}
 
+    return "https://mc-heads.net/avatar/" +
+        encodeURIComponent(player.minecraft_name) + "/64";
+}
+    
 function sortPlayers(list) {
     return [...list].sort(
         (a, b) => getAverage(b) - getAverage(a)

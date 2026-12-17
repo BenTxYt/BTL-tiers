@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -20,13 +19,13 @@ body {
 }
 
 header {
-    height: 75px;
+    min-height: 75px;
     background: #101010;
     border-bottom: 2px solid #c00020;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 8%;
+    padding: 15px 8%;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -44,7 +43,8 @@ header {
 
 nav {
     display: flex;
-    gap: 35px;
+    gap: 30px;
+    flex-wrap: wrap;
 }
 
 nav a {
@@ -52,7 +52,6 @@ nav a {
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
-    transition: 0.2s;
 }
 
 nav a:hover {
@@ -67,14 +66,12 @@ nav a:hover {
     align-items: center;
     text-align: center;
     background: linear-gradient(120deg, #080808, #19070b, #080808);
-    border-bottom: 1px solid #292929;
     padding: 30px;
 }
 
 .hero h1 {
     font-size: clamp(35px, 6vw, 65px);
     font-weight: 900;
-    letter-spacing: 3px;
 }
 
 .hero h1 span {
@@ -84,7 +81,6 @@ nav a:hover {
 .hero p {
     color: #999;
     margin-top: 15px;
-    letter-spacing: 2px;
 }
 
 .button {
@@ -95,12 +91,6 @@ nav a:hover {
     text-decoration: none;
     font-weight: bold;
     border-radius: 4px;
-    transition: 0.2s;
-}
-
-.button:hover {
-    background: #ed002b;
-    transform: translateY(-2px);
 }
 
 .container {
@@ -109,16 +99,22 @@ nav a:hover {
     padding: 55px 25px;
 }
 
+section.content-section {
+    padding-top: 35px;
+    padding-bottom: 65px;
+    scroll-margin-top: 90px;
+}
+
 .section-title {
     font-size: 25px;
     border-left: 4px solid #c00020;
     padding-left: 15px;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 20px;
 }
 
@@ -127,27 +123,23 @@ nav a:hover {
     border: 1px solid #292929;
     padding: 25px;
     border-radius: 6px;
-    transition: 0.2s;
+    text-align: center;
 }
 
 .card:hover {
     border-color: #c00020;
-    transform: translateY(-3px);
-}
-
-.card h3 {
-    font-size: 19px;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #888;
-    font-size: 14px;
 }
 
 .tier {
+    font-size: 25px;
+    font-weight: 900;
     color: #ed243f;
-    font-weight: bold;
+}
+
+.info {
+    color: #888;
+    font-size: 14px;
+    margin-top: 10px;
 }
 
 footer {
@@ -160,16 +152,13 @@ footer {
 
 @media(max-width: 650px) {
     header {
-        height: auto;
-        padding: 20px;
         flex-direction: column;
         gap: 20px;
     }
 
     nav {
-        gap: 16px;
-        flex-wrap: wrap;
         justify-content: center;
+        gap: 18px;
     }
 }
 </style>
@@ -197,20 +186,56 @@ footer {
 
 <main class="container">
 
-    <section id="tier">
-        <h2 class="section-title">TOP PLAYERS</h2>
+    <section class="content-section" id="tier">
+        <h2 class="section-title">TIER RANKS</h2>
 
         <div class="cards">
-            <div class="card
-<script type="module">
-  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+            <div class="card"><div class="tier">HT1</div></div>
+            <div class="card"><div class="tier">LT1</div></div>
+            <div class="card"><div class="tier">HT2</div></div>
+            <div class="card"><div class="tier">LT2</div></div>
+            <div class="card"><div class="tier">HT3</div></div>
+            <div class="card"><div class="tier">LT3</div></div>
+            <div class="card"><div class="tier">HT4</div></div>
+            <div class="card"><div class="tier">LT4</div></div>
+            <div class="card"><div class="tier">HT5</div></div>
+            <div class="card"><div class="tier">LT5</div></div>
+        </div>
+    </section>
 
-  const SUPABASE_URL = 'https://ulekznsncziyirlnwgyw.supabase.co/rest/v1/';
-  const SUPABASE_KEY = 'sb_publishable_xwCJ5UD_Ut_NKBmIwsUEkg_h7x88faM';
+    <section class="content-section" id="player">
+        <h2 class="section-title">PLAYER DATABASE</h2>
 
-  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+        <div class="card">
+            <p class="info">Noch keine Spieler eingetragen.</p>
+        </div>
+    </section>
 
-  window.supabase = supabase;
+    <section class="content-section" id="modi">
+        <h2 class="section-title">GAME MODES</h2>
 
-  console.log('BTL: Supabase verbunden!');
-</script>
+        <div class="cards">
+            <div class="card"><h3>Spear Mace</h3></div>
+            <div class="card"><h3>UHC</h3></div>
+            <div class="card"><h3>Sword</h3></div>
+            <div class="card"><h3>Axe</h3></div>
+            <div class="card"><h3>Crystal</h3></div>
+        </div>
+    </section>
+
+    <section class="content-section" id="discord">
+        <h2 class="section-title">DISCORD</h2>
+
+        <div class="card">
+            <p class="info">BTL Discord – Link folgt.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    BTL – Competitive Bedrock. Fair Rankings. Zero Cost.
+</footer>
+
+</body>
+</html>

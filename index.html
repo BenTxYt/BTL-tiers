@@ -592,7 +592,67 @@ const modes = [
 
 let players = [];
 let currentMode = null;
+    // =====================================
+// BTL TESTER SYSTEM
+// =====================================
 
+let testerUser = null;
+let testerRole = null;
+
+async function checkTesterAccess() {
+    const { data: { user }, error } =
+        await supabase.auth.getUser();
+
+    if (error || !user) {
+        testerUser = null;
+        testerRole = null;
+        return;
+    }
+
+    testerUser = user;
+
+    const { data, error: roleError } = await supabase
+        .from("testers")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (roleError || !data) {
+        testerRole = null;
+        return;
+    }
+
+    testerRole = data.role;
+
+    console.log("BTL Tester-Rang:", testerRole);
+}
+// HIER kommt der neue Login-Code:
+
+async function testerLogin() {
+    const email = document.getElementById("testerEmail").value;
+    const password = document.getElementById("testerPassword").value;
+    const message = document.getElementById("testerMessage");
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = "Login fehlgeschlagen: " + error.message;
+        return;
+    }
+
+    await checkTesterAccess();
+
+    if (!testerRole) {
+        message.textContent = "Du hast keine Tester-Berechtigung.";
+        await supabase.auth.signOut();
+        return;
+    }
+
+    message.textContent = "Erfolgreich eingeloggt! Rang: " + testerRole;
+}
 // =====================================
 // HILFSFUNKTIONEN
 // =====================================

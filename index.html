@@ -567,7 +567,36 @@ footer {
     <p id="testerMessage"></p>
 </div>
 </section>
+<!-- TESTER DASHBOARD -->
 
+<section class="content-section" id="tester"
+         style="display:none;">
+
+    <h2 class="section-title">BTL TESTER DASHBOARD</h2>
+
+    <div class="discord-box">
+        <h3>TESTER-BEREICH</h3>
+        <p id="testerWelcome" class="info"></p>
+        <button class="back-button"
+                onclick="testerLogout()">
+            LOGOUT
+        </button>
+    </div>
+
+    <div class="discord-box" style="margin-top:25px;">
+        <h3>SPIELER SUCHEN</h3>
+
+        <input
+            type="text"
+            id="testerPlayerSearch"
+            class="player-search"
+            placeholder="Minecraft-Spieler suchen..."
+        >
+
+        <div id="testerPlayerResults"></div>
+    </div>
+
+</section>
 </main>
 
 <footer>
@@ -624,11 +653,14 @@ async function checkTesterAccess() {
         await supabase.auth.getUser();
 
     const testerNav = document.getElementById("testerNav");
+    const testerSection = document.getElementById("tester");
 
     if (error || !user) {
         testerUser = null;
         testerRole = null;
+
         if (testerNav) testerNav.style.display = "none";
+        if (testerSection) testerSection.style.display = "none";
         return;
     }
 
@@ -642,14 +674,19 @@ async function checkTesterAccess() {
 
     if (roleError || !data) {
         testerRole = null;
+
         if (testerNav) testerNav.style.display = "none";
+        if (testerSection) testerSection.style.display = "none";
         return;
     }
 
     testerRole = data.role;
-    if (testerNav) testerNav.style.display = "inline-block";
 
-    console.log("BTL Tester-Rang:", testerRole);
+    if (testerNav) testerNav.style.display = "inline-block";
+    if (testerSection) testerSection.style.display = "block";
+
+    document.getElementById("testerWelcome").textContent =
+        "Eingeloggt als: " + testerRole;
 }
 
 async function testerLogin() {
@@ -680,7 +717,7 @@ async function testerLogin() {
 
 document.getElementById("testerLoginButton")
     .addEventListener("click", testerLogin);
-
+checkTesterAccess();
 // =====================================
 // HILFSFUNKTIONEN
 // =====================================
@@ -754,7 +791,7 @@ async function loadPlayers() {
 
     const playerResult = await supabase
         .from("players")
-        .select("id, minecraft_name");
+        .select("id, minecraft_name, minecraft_uuid");
 
     if (playerResult.error) {
         console.error("Fehler beim Laden der Spieler:",
@@ -816,7 +853,41 @@ function showDatabaseError() {
     document.getElementById("playerList").innerHTML =
         '<div class="empty">Bitte später erneut versuchen.</div>';
 }
+function searchTesterPlayers() {
+    const search = document
+        .getElementById("testerPlayerSearch")
+        .value
+        .toLowerCase()
+        .trim();
 
+    const results = document.getElementById("testerPlayerResults");
+
+    if (!search) {
+        results.innerHTML = "";
+        return;
+    }
+
+    const matches = players.filter(player =>
+        player.name.toLowerCase().includes(search)
+    );
+
+    if (matches.length === 0) {
+        results.innerHTML =
+            '<p class="empty">Kein Spieler gefunden.</p>';
+        return;
+    }
+
+    results.innerHTML = matches.map(player => `
+        <div class="discord-box" style="margin-top:10px;">
+            <h3>${player.name}</h3>
+            <p>Spieler-ID: ${player.id}</p>
+        </div>
+    `).join("");
+}
+
+document
+    .getElementById("testerPlayerSearch")
+    .addEventListener("input", searchTesterPlayers);
 // =====================================
 // TOP 3
 // =====================================

@@ -634,12 +634,14 @@ function getAverageTier(player) {
 
 function getHead(player) {
     if (player.minecraft_uuid) {
-        return "https://mc-heads.net/avatar/" +
-            encodeURIComponent(player.minecraft_uuid) + "/64";
+        return "https://mc-api.io/render/FACE/" +
+            encodeURIComponent(player.minecraft_uuid) +
+            "?size=64";
     }
 
-    return "https://mc-heads.net/avatar/" +
-        encodeURIComponent(player.minecraft_name) + "/64";
+    return "https://mc-api.io/render/FACE/" +
+        encodeURIComponent(player.minecraft_name) +
+        "/BEDROCK?size=64";
 }
     
 function sortPlayers(list) {

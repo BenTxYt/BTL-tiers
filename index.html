@@ -616,7 +616,6 @@ let currentMode = null;
     // =====================================
 // BTL TESTER SYSTEM
 // =====================================
-
 let testerUser = null;
 let testerRole = null;
 
@@ -624,9 +623,12 @@ async function checkTesterAccess() {
     const { data: { user }, error } =
         await supabase.auth.getUser();
 
+    const testerNav = document.getElementById("testerNav");
+
     if (error || !user) {
         testerUser = null;
         testerRole = null;
+        if (testerNav) testerNav.style.display = "none";
         return;
     }
 
@@ -640,29 +642,24 @@ async function checkTesterAccess() {
 
     if (roleError || !data) {
         testerRole = null;
+        if (testerNav) testerNav.style.display = "none";
         return;
     }
 
     testerRole = data.role;
+    if (testerNav) testerNav.style.display = "inline-block";
 
-const testerNav = document.getElementById("testerNav");
-
-if (testerNav) {
-    testerNav.style.display = "inline-block";
+    console.log("BTL Tester-Rang:", testerRole);
 }
-
-console.log("BTL Tester-Rang:", testerRole);
-}
-// HIER kommt der neue Login-Code:
 
 async function testerLogin() {
     const email = document.getElementById("testerEmail").value;
     const password = document.getElementById("testerPassword").value;
     const message = document.getElementById("testerMessage");
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-        email: email,
-        password: password
+    const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
     });
 
     if (error) {
@@ -673,13 +670,17 @@ async function testerLogin() {
     await checkTesterAccess();
 
     if (!testerRole) {
-        message.textContent = "Du hast keine Tester-Berechtigung.";
+        message.textContent = "Keine Tester-Berechtigung.";
         await supabase.auth.signOut();
         return;
     }
 
     message.textContent = "Erfolgreich eingeloggt! Rang: " + testerRole;
 }
+
+document.getElementById("testerLoginButton")
+    .addEventListener("click", testerLogin);
+
 // =====================================
 // HILFSFUNKTIONEN
 // =====================================

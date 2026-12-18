@@ -390,12 +390,13 @@ footer {
     <div class="logo">BTL<span>.</span></div>
 
     <nav>
-        <a href="#home">HOME</a>
-        <a href="#tier">TIER</a>
-        <a href="#player">PLAYER</a>
-        <a href="#modi">MODI</a>
-        <a href="#discord">DC</a>
-    </nav>
+    <a href="#home">HOME</a>
+    <a href="#tier">TIER</a>
+    <a href="#player">PLAYER</a>
+    <a href="#modi">MODI</a>
+    <a href="#discord">DC</a>
+    <a href="#tester" id="testerNav" style="display:none;">TESTER</a>
+</nav>
 </header>
 
 <section class="hero" id="home">
@@ -624,7 +625,13 @@ async function checkTesterAccess() {
 
     testerRole = data.role;
 
-    console.log("BTL Tester-Rang:", testerRole);
+const testerNav = document.getElementById("testerNav");
+
+if (testerNav) {
+    testerNav.style.display = "inline-block";
+}
+
+console.log("BTL Tester-Rang:", testerRole);
 }
 // HIER kommt der neue Login-Code:
 

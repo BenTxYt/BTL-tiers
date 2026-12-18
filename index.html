@@ -594,15 +594,12 @@ footer {
         >
 
         <div id="testerPlayerResults"></div>
+        <input type="hidden" id="selectedTestPlayer">
+<p id="selectedPlayerInfo" class="info"></p>
         <div class="discord-box" style="margin-top:25px;">
 
     <h3>NEUEN TEST EINREICHEN</h3>
 
-    <p class="info">Spieler auswählen</p>
-
-    <select id="testPlayerSelect" class="player-search">
-        <option value="">Spieler auswählen...</option>
-    </select>
 
     <p class="info">Spielmodus auswählen</p>
 
@@ -943,10 +940,13 @@ function searchTesterPlayers() {
     }
 
     results.innerHTML = matches.map(player => `
-        <div class="discord-box" style="margin-top:10px;">
-            <h3>${player.name}</h3>
-            <p>Spieler-ID: ${player.id}</p>
-        </div>
+        <button
+            type="button"
+            class="player-row"
+            style="width:100%;margin-top:10px;text-align:left;"
+            onclick="selectTestPlayer(${player.id})">
+            ${escapeHTML(player.name)}
+        </button>
     `).join("");
 }
 
@@ -956,27 +956,65 @@ document
     // =====================================
 // TESTER: SPIELER-DROPDOWN
 // =====================================
+    
+```javascript
+let selectedTestPlayerId = null;
 
 function updateTesterPlayerSelect() {
+    const search = document.getElementById("testerPlayerSearch");
+    const results = document.getElementById("testerPlayerResults");
 
-    const select = document.getElementById("testPlayerSelect");
+    if (!search || !results) return;
 
-    if (!select) return;
+    search.addEventListener("input", function () {
+        const value = search.value.toLowerCase().trim();
 
-    select.innerHTML =
-        '<option value="">Spieler auswählen...</option>';
+        selectedTestPlayerId = null;
 
-    players.forEach(player => {
+        document.getElementById("selectedTestPlayer").value = "";
+        document.getElementById("selectedPlayerInfo").textContent = "";
 
-        const option = document.createElement("option");
+        if (!value) {
+            results.innerHTML = "";
+            return;
+        }
 
-        option.value = player.id;
-        option.textContent = player.name;
+        const matches = players.filter(player =>
+            player.name.toLowerCase().includes(value)
+        );
 
-        select.appendChild(option);
+        if (matches.length === 0) {
+            results.innerHTML = "<p>Kein Spieler gefunden.</p>";
+            return;
+        }
 
+        results.innerHTML = matches.map(player => `
+            <button type="button"
+                class="player-row"
+                style="width:100%;margin-top:8px;"
+                onclick="selectTestPlayer(${player.id})">
+                ${escapeHTML(player.name)}
+            </button>
+        `).join("");
     });
 }
+
+function selectTestPlayer(id) {
+    const player = players.find(p => p.id === id);
+    if (!player) return;
+
+    selectedTestPlayerId = player.id;
+
+    document.getElementById("selectedTestPlayer").value = player.id;
+    document.getElementById("testerPlayerSearch").value = player.name;
+    document.getElementById("selectedPlayerInfo").textContent =
+        "Ausgewählt: " + player.name;
+
+    document.getElementById("testerPlayerResults").innerHTML = "";
+}
+
+window.selectTestPlayer = selectTestPlayer;
+```
 
 
 // =====================================
@@ -987,7 +1025,7 @@ async function submitTest() {
 
     const message = document.getElementById("testSubmitMessage");
 
-    const playerId = document.getElementById("testPlayerSelect").value;
+    const playerId = selectedTestPlayerId;
     const mode = document.getElementById("testModeSelect").value;
     const tier = document.getElementById("testTierSelect").value;
     const ticket = document.getElementById("testDiscordTicket").value.trim();
@@ -1021,7 +1059,13 @@ async function submitTest() {
     }
 
     message.textContent = "Test erfolgreich eingereicht!";
+selectedTestPlayerId = null;
 
+document.getElementById("selectedTestPlayer").value = "";
+document.getElementById("selectedPlayerInfo").textContent = "";
+document.getElementById("testerPlayerSearch").value = "";
+document.getElementById("testerPlayerResults").innerHTML = "";
+    
     document.getElementById("testModeSelect").value = "";
     document.getElementById("testTierSelect").value = "";
     document.getElementById("testDiscordTicket").value = "";

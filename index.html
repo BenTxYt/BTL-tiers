@@ -594,6 +594,71 @@ footer {
         >
 
         <div id="testerPlayerResults"></div>
+        <div class="discord-box" style="margin-top:25px;">
+
+    <h3>NEUEN TEST EINREICHEN</h3>
+
+    <p class="info">Spieler auswählen</p>
+
+    <select id="testPlayerSelect" class="player-search">
+        <option value="">Spieler auswählen...</option>
+    </select>
+
+    <p class="info">Spielmodus auswählen</p>
+
+    <select id="testModeSelect" class="player-search">
+        <option value="">Modus auswählen...</option>
+        <option value="Spear Mace">Spear Mace</option>
+        <option value="UHC">UHC</option>
+        <option value="Sword">Sword</option>
+        <option value="Axe">Axe</option>
+        <option value="Crystal">Crystal</option>
+    </select>
+
+    <p class="info">Tier-Vorschlag auswählen</p>
+
+    <select id="testTierSelect" class="player-search">
+        <option value="">Tier auswählen...</option>
+        <option value="LT5">LT5</option>
+        <option value="HT5">HT5</option>
+        <option value="LT4">LT4</option>
+        <option value="HT4">HT4</option>
+        <option value="LT3">LT3</option>
+        <option value="HT3">HT3</option>
+        <option value="LT2">LT2</option>
+        <option value="HT2">HT2</option>
+        <option value="LT1">LT1</option>
+        <option value="HT1">HT1</option>
+    </select>
+
+    <p class="info">Discord-Ticket</p>
+
+    <input
+        type="text"
+        id="testDiscordTicket"
+        class="player-search"
+        placeholder="Ticket-Link oder Ticket-ID"
+    >
+
+    <p class="info">Notizen</p>
+
+    <textarea
+        id="testNotes"
+        class="player-search"
+        placeholder="Notizen zum Test..."
+        rows="4"
+    ></textarea>
+
+    <button
+        class="back-button"
+        onclick="submitTest()"
+    >
+        TEST EINREICHEN
+    </button>
+
+    <p id="testSubmitMessage"></p>
+
+</div>
     </div>
 
 </section>
@@ -888,6 +953,87 @@ function searchTesterPlayers() {
 document
     .getElementById("testerPlayerSearch")
     .addEventListener("input", searchTesterPlayers);
+    // =====================================
+// TESTER: SPIELER-DROPDOWN
+// =====================================
+
+function updateTesterPlayerSelect() {
+
+    const select = document.getElementById("testPlayerSelect");
+
+    if (!select) return;
+
+    select.innerHTML =
+        '<option value="">Spieler auswählen...</option>';
+
+    players.forEach(player => {
+
+        const option = document.createElement("option");
+
+        option.value = player.id;
+        option.textContent = player.name;
+
+        select.appendChild(option);
+
+    });
+}
+
+
+// =====================================
+// TESTER: TEST EINREICHEN
+// =====================================
+
+async function submitTest() {
+
+    const message = document.getElementById("testSubmitMessage");
+
+    const playerId = document.getElementById("testPlayerSelect").value;
+    const mode = document.getElementById("testModeSelect").value;
+    const tier = document.getElementById("testTierSelect").value;
+    const ticket = document.getElementById("testDiscordTicket").value.trim();
+    const notes = document.getElementById("testNotes").value.trim();
+
+    if (!testerUser || !testerRole) {
+        message.textContent = "Bitte zuerst als Tester einloggen.";
+        return;
+    }
+
+    if (!playerId || !mode || !tier || !ticket) {
+        message.textContent = "Bitte alle Pflichtfelder ausfüllen.";
+        return;
+    }
+
+    const { error } = await supabase
+        .from("test_submissions")
+        .insert({
+            player_id: Number(playerId),
+            tester_id: testerUser.id,
+            gamemode: mode,
+            proposed_tier: tier,
+            discord_ticket: ticket,
+            notes: notes
+        });
+
+    if (error) {
+        console.error(error);
+        message.textContent = "Fehler: " + error.message;
+        return;
+    }
+
+    message.textContent = "Test erfolgreich eingereicht!";
+
+    document.getElementById("testModeSelect").value = "";
+    document.getElementById("testTierSelect").value = "";
+    document.getElementById("testDiscordTicket").value = "";
+    document.getElementById("testNotes").value = "";
+}
+
+
+// =====================================
+// FUNKTION FÜR HTML-BUTTON
+// =====================================
+
+window.submitTest = submitTest;
 // =====================================
 // TOP 3
 // =====================================
